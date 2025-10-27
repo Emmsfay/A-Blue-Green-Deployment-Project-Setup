@@ -37,6 +37,7 @@ This setup follows all the given task constraints and ensures seamless rollback 
 ---
 
 ## 📂 Folder Structure
+```bash
 blue-green-deploy/
 ├── blue/
 │ ├── app.py
@@ -51,7 +52,7 @@ blue-green-deploy/
 ├── switch.sh
 ├── README.md
 └── DECISION.md (optional)
-
+```
 
 ---
 #Create parent directory and cd into directory
@@ -88,10 +89,12 @@ if __name__ == '__main__':
     app.run(host='0.0.0.0', port=8000)
 ```
 
+Create Dockerfile for blueapp
 ```bash
 nano blue/Dockerfile
 ```
 
+Paste this
 ```bash
 #dockerfile
 
@@ -125,6 +128,7 @@ if __name__ == '__main__':
 nano green/Dockerfile
 ```
 
+Create Dockerfile for greenapp
 ```bash
 #dockerfile
 
@@ -143,7 +147,7 @@ mkdir nginx
 nano nginx.conf.template
 ```
 
-#paste this is...
+Paste this...
 ```bash
 events {}
 
@@ -179,7 +183,7 @@ Step 7: Create docker-compose.yml
 ```bash
 nano docker-compose.yml
 ```
-#paste
+Paste...
 ```bash
 version: '3.8'
 
